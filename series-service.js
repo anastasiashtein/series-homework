@@ -39,3 +39,32 @@ export function getCreatorsFrom(series, country) {
 export function sortByStartYear(series) {
   return series.toSorted((a, b) => a.startYear - b.startYear);
 }
+
+export function renameSeries(series, id, newTitle) {
+  return series.map(show =>
+    show.id === id ? { ...show, title: newTitle } : show
+  );
+}
+
+export function addSeason(series, showId, season) {
+  return series.map(show =>
+    show.id === showId
+      ? { ...show, seasons: [...show.seasons, season] }
+      : show
+  );
+}
+
+export function addEpisode(series, showId, seasonNumber, episode) {
+  return series.map(show =>
+    show.id === showId
+      ? {
+          ...show,
+          seasons: show.seasons.map(season =>
+            season.number === seasonNumber
+              ? { ...season, episodes: [...season.episodes, episode] }
+              : season
+          )
+        }
+      : show
+  );
+}
